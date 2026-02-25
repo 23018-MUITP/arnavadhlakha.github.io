@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnav Adhlakha | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: 245 158 11;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: radial-gradient(at center bottom, #18181b 0%, #09090b 70%);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: rgb(245 158 11);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 40%;
+            height: 3px;
+            background: linear-gradient(to right, rgb(245 158 11), transparent);
+            bottom: -6px;
+            left: 0;
+        }
+
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            background: rgb(245 158 11);
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .gallery-img {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-lg border-b border-zinc-800">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-8 h-8 bg-amber-500 rounded-2xl flex items-center justify-center text-zinc-950 font-bold text-xl">A</div>
+                <span class="text-2xl font-semibold tracking-tight heading-font">Arnav Adhlakha</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-x-10 text-sm font-medium">
+                <a href="#about" class="nav-link text-zinc-400 hover:text-white">About</a>
+                <a href="#experience" class="nav-link text-zinc-400 hover:text-white">Experience</a>
+                <a href="#projects" class="nav-link text-zinc-400 hover:text-white">Projects</a>
+                <a href="#gallery" class="nav-link text-zinc-400 hover:text-white">Gallery</a>
+                <a href="#contact" class="nav-link text-zinc-400 hover:text-white">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-x-4">
+                <a href="https://in.linkedin.com/in/arnav-adhlakha-775879290" target="_blank" 
+                   class="flex items-center gap-x-2 px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-2xl text-sm font-medium transition-colors">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button"
+                        class="md:hidden w-10 h-10 flex items-center justify-center text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-zinc-800">
+            <div class="px-6 py-8 flex flex-col gap-y-6 text-lg font-medium">
+                <a href="#about" class="mobile-link">About Me</a>
+                <a href="#experience" class="mobile-link">Experience</a>
+                <a href="#projects" class="mobile-link">Projects</a>
+                <a href="#gallery" class="mobile-link">Gallery</a>
+                <a href="#contact" class="mobile-link">Contact</a>
+                <a href="https://in.linkedin.com/in/arnav-adhlakha-775879290" target="_blank" 
+                   class="flex items-center gap-x-3 pt-4 border-t border-zinc-700">
+                    <i class="fab fa-linkedin text-xl"></i>
+                    <span>Connect on LinkedIn</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-x-3 bg-zinc-900 border border-zinc-800 rounded-3xl px-6 py-2 mb-8">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="text-sm font-medium text-emerald-400">Currently building @ Wally</span>
+                </div>
+                
+                <h1 class="text-7xl md:text-8xl font-semibold tracking-tighter heading-font leading-none mb-6">
+                    Arnav<br>Adhlakha
+                </h1>
+                
+                <p class="text-2xl md:text-3xl text-zinc-400 max-w-lg mx-auto mb-8">
+                    Business strategist • Founder • Creative operator
+                </p>
+                
+                <p class="text-zinc-500 max-w-md mx-auto mb-12 text-lg">
+                    Turning insights into impact. From category strategy at Wakefit to building Gen-Z brands.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#projects" 
+                       class="group px-10 py-5 bg-white text-zinc-950 rounded-3xl font-semibold flex items-center gap-x-3 hover:scale-105 transition-all">
+                        See my work
+                        <span class="group-active:rotate-45 transition">→</span>
+                    </a>
+                    
+                    <a href="https://in.linkedin.com/in/arnav-adhlakha-775879290" target="_blank"
+                       class="px-10 py-5 border border-zinc-700 hover:border-zinc-500 rounded-3xl font-medium flex items-center gap-x-3 transition-all">
+                        <i class="fab fa-linkedin"></i>
+                        Connect
+                    </a>
+                </div>
+                
+                <div class="mt-20 flex justify-center gap-x-12 text-xs uppercase tracking-widest text-zinc-500">
+                    <div class="text-center">
+                        <div class="font-mono text-4xl text-amber-400 font-medium">20</div>
+                        <div>Age</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-mono text-4xl text-amber-400 font-medium">6</div>
+                        <div>Companies</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-mono text-4xl text-amber-400 font-medium">₹250Cr</div>
+                        <div>Recent Impact</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-y-2 text-zinc-500">
+            <div class="text-[10px] tracking-widest">SCROLL TO EXPLORE</div>
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-zinc-500 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-28 bg-zinc-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16">
+                <!-- Left -->
+                <div class="md:col-span-5">
+                    <span class="uppercase text-amber-400 text-sm font-medium tracking-widest">01 — WHO I AM</span>
+                    <h2 class="text-6xl heading-font font-semibold tracking-tighter mt-3 leading-none">About Me</h2>
+                    
+                    <div class="mt-10 space-y-8 text-zinc-400 text-lg">
+                        <p>
+                            I'm a 3rd-year undergraduate at Masters' Union (Technology &amp; Business Management) with a passion for uncovering hidden market opportunities and turning them into scalable realities.
+                        </p>
+                        <p>
+                            From leading data-driven category strategy at Wakefit (potential ₹200+ Cr impact) to founding Wally — a micro market intelligence agency — I thrive at the intersection of operations, consumer insight, and bold creative execution.
+                        </p>
+                        <p>
+                            When I'm not building, you'll find me exploring street culture, designing apparel drops, or mentoring young entrepreneurs.
+                        </p>
+                    </div>
+                    
+                    <!-- Quick facts -->
+                    <div class="mt-12 grid grid-cols-2 gap-8">
+                        <div>
+                            <div class="text-xs uppercase tracking-widest text-zinc-500 mb-2">Currently</div>
+                            <div class="font-medium">Founder @ Wally</div>
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-widest text-zinc-500 mb-2">Based in</div>
+                            <div class="font-medium">Delhi-NCR, India</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right - Education + Highlights -->
+                <div class="md:col-span-7">
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-8">
+                        <h3 class="uppercase text-sm font-medium tracking-widest text-amber-400 mb-6">Education</h3>
+                        
+                        <div class="space-y-10">
+                            <!-- Masters Union -->
+                            <div class="flex gap-6">
+                                <div class="w-28 text-right shrink-0">
+                                    <div class="text-amber-400 font-medium">2023 — 2027</div>
+                                    <div class="text-xs text-zinc-500">Gurugram</div>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">Masters’ Union</div>
+                                    <div class="text-zinc-400">Undergraduate Programme in Technology &amp; Business Management</div>
+                                </div>
+                            </div>
+                            
+                            <!-- MM Public School -->
+                            <div class="flex gap-6">
+                                <div class="w-28 text-right shrink-0">
+                                    <div class="text-amber-400 font-medium">2021 — 2023</div>
+                                    <div class="text-xs text-zinc-500">Delhi</div>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">MM Public School</div>
+                                    <div class="text-zinc-400">Secured AIR 1200 in JEE Mains Paper-2</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Mayo College -->
+                            <div class="flex gap-6">
+                                <div class="w-28 text-right shrink-0">
+                                    <div class="text-amber-400 font-medium">2014 — 2021</div>
+                                    <div class="text-xs text-zinc-500">Ajmer</div>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">Mayo College</div>
+                                    <div class="text-zinc-400">House Vice-Captain • Led house to Sports Cup victory after 15 years</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Positions of Responsibility -->
+                    <div class="mt-8 bg-zinc-950 border border-zinc-800 rounded-3xl p-8">
+                        <h3 class="uppercase text-sm font-medium tracking-widest text-amber-400 mb-6">Leadership</h3>
+                        <div class="space-y-6 text-sm">
+                            <div class="flex justify-between">
+                                <div>
+                                    <span class="font-medium">House Vice-Captain</span><br>
+                                    <span class="text-zinc-500">Mayo College, Ajmer</span>
+                                </div>
+                                <div class="text-right text-zinc-400 text-xs">Wonder-Boy • Full school logistics</div>
+                            </div>
+                            <div class="flex justify-between">
+                                <div>
+                                    <span class="font-medium">District Executive, NRI Cell</span><br>
+                                    <span class="text-zinc-500">BJP</span>
+                                </div>
+                                <div class="text-right text-zinc-400 text-xs">Youngest team lead in Panipat</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="py-28">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex justify-between items-baseline mb-16">
+                <div>
+                    <span class="uppercase text-amber-400 text-sm font-medium tracking-widest">02 — JOURNEY</span>
+                    <h2 class="text-6xl heading-font font-semibold tracking-tighter">Experience</h2>
+                </div>
+                <a href="#" onclick="document.getElementById('resume-link').click()" 
+                   class="hidden md:flex items-center gap-x-2 text-sm font-medium hover:text-amber-400">
+                    <span>Download full resume (PDF)</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+            
+            <div class="space-y-16">
+                <!-- Wakefit -->
+                <div class="grid md:grid-cols-12 gap-8">
+                    <div class="md:col-span-3">
+                        <div class="sticky top-28">
+                            <div class="inline-flex items-center gap-x-3 bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-2 text-sm">
+                                <span class="text-emerald-400">Jun 2025 — Sep 2025</span>
+                            </div>
+                            <div class="mt-4 text-2xl font-medium">Wakefit</div>
+                            <div class="text-amber-400">Category Intern • Bangalore</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-9">
+                        <ul class="space-y-4 text-zinc-300">
+                            <li class="flex gap-4">
+                                <span class="text-amber-400 mt-1">•</span>
+                                Conducted customer data scraping &amp; analysis for sofas, dining &amp; beds categories
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="text-amber-400 mt-1">•</span>
+                                Built conversion funnels revealing non-purchase trends
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="text-amber-400 mt-1">•</span>
+                                Identified ₹40–50 Cr immediate + ₹200–250 Cr potential revenue uplift
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="text-amber-400 mt-1">•</span>
+                                Worked directly with CEO Ankit Garg &amp; Category Heads on new category launches
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Chaayos -->
+                <div class="grid md:grid-cols-12 gap-8">
+                    <div class="md:col-span-3">
+                        <div class="sticky top-28">
+                            <div class="inline-flex items-center gap-x-3 bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-2 text-sm">
+                                <span class="text-emerald-400">Jun 2024 — Aug 2024</span>
+                            </div>
+                            <div class="mt-4 text-2xl font-medium">Chaayos</div>
+                            <div class="text-amber-400">Founder’s Office – Operations Intern • Delhi</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-9">
+                        <ul class="space-y-4 text-zinc-300">
+                            <li class="flex gap-4">
+                                <span class="text-amber-400 mt-1">•</span>
+                                Led nationwide rollout of ceramic crockery replacing paper disposables
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="text-amber-400 mt-1">•</span>
+                                Designed &amp; standardized SOPs for handling, cleaning &amp; inventory
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="text-amber-400 mt-1">•</span>
+                                Supervised BCX implementation with regional &amp; area managers across cafes
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Kalamkaar &amp; Emissary (compact) -->
+                <div class="grid md:grid-cols-12 gap-8 opacity-90">
+                    <div class="md:col-span-3">
+                        <div class="text-zinc-400">Nov 2023</div>
+                        <div class="text-2xl font-medium">KALAMKAAR</div>
+                        <div class="text-amber-400 text-sm">Market Research Project Leader • Delhi</div>
+                    </div>
+                    <div class="md:col-span-9">
+                        <p class="text-zinc-300">Led 6-member team to identify hip-hop culture market gap in India and developed artist engagement strategies.</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-12 gap-8 opacity-90">
+                    <div class="md:col-span-3">
+                        <div class="text-zinc-400">Apr 2022 — May 2022</div>
+                        <div class="text-2xl font-medium">The Emissary</div>
+                        <div class="text-amber-400 text-sm">Management Intern • Gurugram</div>
+                    </div>
+                    <div class="md:col-span-9">
+                        <p class="text-zinc-300">Managed 200+ student registrations, invited politicians, and secured partnerships with 10 schools for teen media venture.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-28 bg-zinc-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase text-amber-400 text-sm font-medium tracking-widest">03 — WHAT I'VE BUILT</span>
+                <h2 class="text-6xl heading-font font-semibold tracking-tighter mt-3">Live Projects &amp; Ventures</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Wally -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden group">
+                    <div class="h-60 bg-zinc-800 flex items-center justify-center">
+                        <span class="text-7xl font-black text-zinc-700 group-hover:text-amber-400/20 transition">W</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="px-3 py-1 bg-emerald-900 text-emerald-300 text-xs font-medium rounded-2xl">2024 — Present</span>
+                            </div>
+                            <span class="text-xs text-amber-400 font-medium">FOUNDER</span>
+                        </div>
+                        <h3 class="text-3xl font-semibold mt-6">WALLY</h3>
+                        <p class="text-zinc-400 mt-2 leading-snug">Micro market intelligence agency uncovering blind spots for brands beyond traditional research.</p>
+                        <div class="mt-8 pt-6 border-t border-zinc-800 text-xs flex gap-8 text-zinc-500">
+                            <div>Secured Wakefit as first client</div>
+                            <div>Actionable, data-backed frameworks</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Braces -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden group">
+                    <div class="h-60 bg-zinc-800 flex items-center justify-center overflow-hidden">
+                        <span class="text-6xl font-black tracking-widest text-zinc-700 group-hover:scale-110 transition">BRACES</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="px-3 py-1 bg-emerald-900 text-emerald-300 text-xs font-medium rounded-2xl">2024 — Present</span>
+                            </div>
+                            <span class="text-xs text-amber-400 font-medium">FOUNDING MEMBER &amp; OPS HEAD</span>
+                        </div>
+                        <h3 class="text-3xl font-semibold mt-6">BRACES</h3>
+                        <p class="text-zinc-400 mt-2 leading-snug">Reimagining luxury streetwear with culturally rooted designs for Gen-Z &amp; millennials.</p>
+                        <div class="mt-8 pt-6 border-t border-zinc-800 text-xs flex gap-8 text-zinc-500">
+                            <div>Product development &amp; vendor onboarding</div>
+                            <div>Drop logistics across SKUs</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Made By Me -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden group md:col-span-2 lg:col-span-1">
+                    <div class="h-60 bg-gradient-to-br from-amber-900 to-zinc-800 flex items-center justify-center">
+                        <span class="text-5xl font-light tracking-widest text-white/70">MADE BY ME</span>
+                    </div>
+                    <div class="p-8">
+                        <span class="px-3 py-1 bg-emerald-900 text-emerald-300 text-xs font-medium rounded-2xl">2024</span>
+                        <h3 class="text-3xl font-semibold mt-6">Made By Me</h3>
+                        <p class="text-zinc-400 mt-2">Print-on-demand platform connecting independent designers with suppliers. 50+ customers &amp; 10+ suppliers onboarded in prototype phase.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-28 bg-zinc-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-xl mx-auto text-center">
+                <span class="uppercase text-amber-400 text-sm font-medium tracking-widest">05 — LET'S CONNECT</span>
+                <h2 class="text-6xl heading-font font-semibold tracking-tighter mt-3 mb-8">Say Hello</h2>
+                
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-12">
+                    <div class="space-y-8">
+                        <a href="mailto:hello@arnavadhlakha.com" 
+                           class="block text-left group">
+                            <div class="flex items-center gap-x-6">
+                                <div class="w-12 h-12 rounded-2xl bg-zinc-800 flex items-center justify-center text-2xl group-hover:bg-amber-400 group-hover:text-zinc-950 transition-all">
+                                    ✉️
+                                </div>
+                                <div>
+                                    <div class="font-medium text-xl">arnav.adhlakha@mastersunion.org</div>
+        
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <a href="tel:+918396915279" 
+                           class="block text-left group">
+                            <div class="flex items-center gap-x-6">
+                                <div class="w-12 h-12 rounded-2xl bg-zinc-800 flex items-center justify-center text-2xl group-hover:bg-amber-400 group-hover:text-zinc-950 transition-all">
+                                    ☎
+                                </div>
+                                <div>
+                                    <div class="font-medium text-xl">+91 83969 15279</div>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <a href="https://in.linkedin.com/in/arnav-adhlakha-775879290" target="_blank"
+                           class="block text-left group">
+                            <div class="flex items-center gap-x-6">
+                                <div class="w-12 h-12 rounded-2xl bg-zinc-800 flex items-center justify-center text-2xl group-hover:bg-amber-400 group-hover:text-zinc-950 transition-all">
+                                    <i class="fab fa-linkedin"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-xl">linkedin.com/in/arnav-adhlakha-775879290</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="mt-16 text-xs text-zinc-500">
+                    © 2026 Arnav Adhlakha • Built as a single-file portfolio
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a id="resume-link" href="Arnav Adhlakha Resume.pdf" download style="display: none;"></a>
+
+    <script>
+        // Tailwind script already loaded via CDN
+        function initMobileMenu() {
+            const btn = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            let open = false;
+            
+            btn.addEventListener('click', () => {
+                open = !open;
+                if (open) {
+                    menu.classList.remove('hidden');
+                    btn.innerHTML = '<i class="fas fa-xmark"></i>';
+                } else {
+                    menu.classList.add('hidden');
+                    btn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+            
+            // Close on link click
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    open = false;
+                    btn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Keyboard escape for mobile menu
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") {
+                const menu = document.getElementById('mobile-menu');
+                if (!menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                    document.getElementById('mobile-menu-button').innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            }
+        });
+        
+        // Init everything
+        window.onload = function() {
+            initMobileMenu();
+            
+            // Demo: change one placeholder image randomly (for fun)
+            console.log('%c✅ Portfolio ready! Replace image URLs and email in the code.', 'color:#fbbf24; font-family:monospace');
+        };
+    </script>
+</body>
+</html>
